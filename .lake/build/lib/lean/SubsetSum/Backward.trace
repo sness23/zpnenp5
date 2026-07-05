@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["396bb70a89be027f.olean"],
+  "i": "e01e7a544daf7324.ilean",
+  "c": "23d2d7b88c3bd042.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/sness/github/sness23/zpnenp5/.lake/packages/Cli/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/batteries/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/Qq/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/aesop/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/importGraph/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/plausible/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/mathlib/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/build/lib/lean /home/sness/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean /home/sness/github/sness23/zpnenp5/SubsetSum/Backward.lean -o /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/SubsetSum/Backward.olean -i /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/SubsetSum/Backward.ilean -c /home/sness/github/sness23/zpnenp5/.lake/build/ir/SubsetSum/Backward.c --setup /home/sness/github/sness23/zpnenp5/.lake/build/ir/SubsetSum/Backward.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["SubsetSum.Backward:deps",
+   [["deps",
+     [["SubsetSum/SubsetSum:extraDep",
+       [["@SubsetSum:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["SubsetSum.Forward transitive imports (legacy)", "bd45dc4624961e88"],
+        ["SubsetSum.Forward:importAllArts", "e8832f57304823c0"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["/home/sness/github/sness23/zpnenp5/SubsetSum/Backward.lean",
+   "3c54c6d902f9ecd9"],
+  ["options",
+   [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "6505443b70bf790e"}

@@ -1,0 +1,33 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["6fc1e98a315ad0ee.olean"],
+  "i": "c22c46dd60525a43.ilean",
+  "c": "6698db01aae9c14f.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/sness/github/sness23/zpnenp5/.lake/packages/Cli/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/batteries/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/Qq/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/aesop/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/importGraph/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/plausible/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/mathlib/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/build/lib/lean /home/sness/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean /home/sness/github/sness23/zpnenp5/PTime/Code.lean -o /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/PTime/Code.olean -i /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/PTime/Code.ilean -c /home/sness/github/sness23/zpnenp5/.lake/build/ir/PTime/Code.c --setup /home/sness/github/sness23/zpnenp5/.lake/build/ir/PTime/Code.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["PTime.Code:deps",
+   [["deps",
+     [["SubsetSum/PTime:extraDep",
+       [["@SubsetSum:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["Mathlib.Data.Tree.Basic transitive imports (legacy)",
+         "a333776e91f05675"],
+        ["Mathlib.Data.Tree.Basic:importAllArts", "289495273de8bf17"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["/home/sness/github/sness23/zpnenp5/PTime/Code.lean", "291dfa65197f2e1c"],
+  ["options",
+   [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "801da964fa7a52d2"}
