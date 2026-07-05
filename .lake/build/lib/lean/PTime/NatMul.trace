@@ -1,0 +1,32 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["ff01154ef11e0075.olean"],
+  "i": "03401298b590f7b1.ilean",
+  "c": "cd297f3948ef6459.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/sness/github/sness23/zpnenp5/.lake/packages/Cli/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/batteries/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/Qq/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/aesop/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/importGraph/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/plausible/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/packages/mathlib/.lake/build/lib/lean:/home/sness/github/sness23/zpnenp5/.lake/build/lib/lean /home/sness/.elan/toolchains/leanprover--lean4---v4.28.0/bin/lean /home/sness/github/sness23/zpnenp5/PTime/NatMul.lean -o /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/PTime/NatMul.olean -i /home/sness/github/sness23/zpnenp5/.lake/build/lib/lean/PTime/NatMul.ilean -c /home/sness/github/sness23/zpnenp5/.lake/build/ir/PTime/NatMul.c --setup /home/sness/github/sness23/zpnenp5/.lake/build/ir/PTime/NatMul.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["PTime.NatMul:deps",
+   [["deps",
+     [["SubsetSum/PTime:extraDep",
+       [["@SubsetSum:extraDep", "00000000000006bb"]]],
+      ["imports",
+       [["PTime.NatAdd transitive imports (legacy)", "835b3783f0b18414"],
+        ["PTime.NatAdd:importAllArts", "df7b87780a8cdb41"]]]]],
+    ["libs",
+     [["import dynlibs", "00000000000006bb"],
+      ["package external libraries", "00000000000006bb"],
+      ["module dynlibs", "00000000000006bb"],
+      ["module plugins", "00000000000006bb"]]]]],
+  ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
+   "a96bc04a2e5e9630"],
+  ["/home/sness/github/sness23/zpnenp5/PTime/NatMul.lean", "22aad7534062143d"],
+  ["options",
+   [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "3af8d24016638990"}

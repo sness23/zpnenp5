@@ -54,6 +54,25 @@ theorem encodeNat_eq : ∀ n : ℕ, encodeNat n = encodeList (natBits n)
 termination_by n => n
 decreasing_by exact Nat.div_lt_self (Nat.succ_pos _) Nat.one_lt_two
 
+/-- Value of a little-endian bit list. -/
+def ofBits : List Bool → ℕ
+  | [] => 0
+  | b :: bs => b.toNat + 2 * ofBits bs
+
+theorem ofBits_natBits : ∀ n : ℕ, ofBits (natBits n) = n
+  | 0 => by rw [natBits_zero]; rfl
+  | n + 1 => by
+    rw [natBits_pos (Nat.succ_pos n), ofBits, ofBits_natBits ((n + 1) / 2)]
+    rcases Nat.mod_two_eq_zero_or_one (n + 1) with h | h
+    · rw [h]
+      simp
+      omega
+    · rw [h]
+      simp
+      omega
+termination_by n => n
+decreasing_by exact Nat.div_lt_self (Nat.succ_pos _) Nat.one_lt_two
+
 /-! ## Ripple-carry addition on bit lists -/
 
 /-- Ripple-carry addition of little-endian bit lists with carry-in `c`. -/

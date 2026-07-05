@@ -46,7 +46,8 @@ The `Raw*` files are Milestone 1 of the larger project of proving full NP-comple
 | `PTime/Fix.lean` | **`PolyTimeFun.fix`** — closure under the loop combinator, via the spec-level transcript `FixReaches` (poly iteration bound + poly state-size bound) |
 | `PTime/List.lean` | `fixReaches_of_measure` (transcript builder); the `revAppendT` loop; **`polyTimeFun₂_reverseAux`**, **`polyTimeFun₁_reverse`**, **`polyTimeFun₂_append`** — first end-to-end poly-time list operations |
 | `PTime/NatBits.lean` | Spec layer for binary arithmetic: `natBits`, **`encodeNat_eq`** (a number is its bit list), ripple-carry `bitsAdd`, and **`bitsAdd_natBits`** (bit-list addition computes ℕ addition) |
-| `PTime/NatAdd.lean` | The addition loop body: `headOr`/`tailOr`, full-adder table `addBits3`, `addStep` + poly-time proofs (pure combinator chains via **`PolyTimeFun.condOn`**), and semantic step lemmas mirroring `bitsAdd` |
+| `PTime/NatAdd.lean` | **`polyTimeFun₂_add : PolyTimeFun₂ (· + ·)`** — binary addition end to end: full-adder table `addBits3`, loop body `addStep` (combinator proofs via **`PolyTimeFun.condOn`**), junk-input termination measure, semantic transcript, and assembly through `PolyTimeFun.fix` |
+| `PTime/NatMul.lean` | Multiplication stage 1: `shiftT` (guarded doubling), `mulStep` — a loop body that **reuses `addT`** — with semantic step lemmas and the value spec `mulAccVal_natBits` |
 
 `ref/` holds shallow reference clones studied for the design (Kolichala's `polytime_trees` and `circuits`, Isabelle's `poly-reductions`, CSLib) — design documents, not dependencies.
 

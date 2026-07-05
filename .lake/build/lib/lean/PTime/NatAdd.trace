@@ -15,7 +15,7 @@
        [["@SubsetSum:extraDep", "00000000000006bb"]]],
       ["imports",
        [["PTime.NatBits transitive imports (legacy)", "c2e30346f5e2e287"],
-        ["PTime.NatBits:importAllArts", "5b29b4eae78b8b32"],
+        ["PTime.NatBits:importAllArts", "e583a095a85ed3d5"],
         ["PTime.Fix transitive imports (legacy)", "29f804a8aecfe2d8"],
         ["PTime.Fix:importAllArts", "fe9676005abc407b"],
         ["PTime.List transitive imports (legacy)", "fca7f4d48634c140"],
@@ -33,4 +33,4 @@
     ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
     ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "9ab8d049f96c9818"}
+ "depHash": "78d568690b2ca1ca"}

@@ -13,7 +13,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+lean_object* l_Bool_toNat(uint8_t);
 lean_object* lean_nat_shiftr(lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_SubsetSum_PTime_ofBits___boxed(lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_bitsAdd_match__1_splitter___redArg(uint8_t, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_natBits_match__1_splitter(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum_PTime_bitsAdd(uint8_t, lean_object*, lean_object*);
@@ -21,13 +23,17 @@ LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_bitsAdd_m
 LEAN_EXPORT lean_object* lp_SubsetSum_PTime_natBits(lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_natBits_match__1_splitter___redArg___boxed(lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_natBits_match__1_splitter___boxed(lean_object*, lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_ofBits_match__1_splitter___redArg(lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_ofBits_match__1_splitter(lean_object*, lean_object*, lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_bitsAdd_match__1_splitter___redArg___boxed(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 uint8_t lean_nat_dec_eq(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_bitsAdd_match__1_splitter___boxed(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*);
 lean_object* lean_nat_mod(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum_PTime_bitsAdd___boxed(lean_object*, lean_object*, lean_object*);
 lean_object* lean_nat_sub(lean_object*, lean_object*);
+lean_object* lean_nat_mul(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_natBits_match__1_splitter___redArg(lean_object*, lean_object*, lean_object*);
+LEAN_EXPORT lean_object* lp_SubsetSum_PTime_ofBits(lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum_PTime_natBits___boxed(lean_object*);
 lean_object* lean_nat_add(lean_object*, lean_object*);
 LEAN_EXPORT lean_object* lp_SubsetSum_PTime_natBits(lean_object* x_1) {
@@ -122,6 +128,75 @@ _start:
 lean_object* x_5; 
 x_5 = lp_SubsetSum___private_PTime_NatBits_0__PTime_natBits_match__1_splitter(x_1, x_2, x_3, x_4);
 lean_dec(x_2);
+return x_5;
+}
+}
+LEAN_EXPORT lean_object* lp_SubsetSum_PTime_ofBits(lean_object* x_1) {
+_start:
+{
+if (lean_obj_tag(x_1) == 0)
+{
+lean_object* x_2; 
+x_2 = lean_unsigned_to_nat(0u);
+return x_2;
+}
+else
+{
+lean_object* x_3; lean_object* x_4; uint8_t x_5; lean_object* x_6; lean_object* x_7; lean_object* x_8; lean_object* x_9; lean_object* x_10; 
+x_3 = lean_ctor_get(x_1, 0);
+x_4 = lean_ctor_get(x_1, 1);
+x_5 = lean_unbox(x_3);
+x_6 = l_Bool_toNat(x_5);
+x_7 = lean_unsigned_to_nat(2u);
+x_8 = lp_SubsetSum_PTime_ofBits(x_4);
+x_9 = lean_nat_mul(x_7, x_8);
+lean_dec(x_8);
+x_10 = lean_nat_add(x_6, x_9);
+lean_dec(x_9);
+lean_dec(x_6);
+return x_10;
+}
+}
+}
+LEAN_EXPORT lean_object* lp_SubsetSum_PTime_ofBits___boxed(lean_object* x_1) {
+_start:
+{
+lean_object* x_2; 
+x_2 = lp_SubsetSum_PTime_ofBits(x_1);
+lean_dec(x_1);
+return x_2;
+}
+}
+LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_ofBits_match__1_splitter___redArg(lean_object* x_1, lean_object* x_2, lean_object* x_3) {
+_start:
+{
+if (lean_obj_tag(x_1) == 0)
+{
+lean_object* x_4; lean_object* x_5; 
+lean_dec(x_3);
+x_4 = lean_box(0);
+x_5 = lean_apply_1(x_2, x_4);
+return x_5;
+}
+else
+{
+lean_object* x_6; lean_object* x_7; lean_object* x_8; 
+lean_dec(x_2);
+x_6 = lean_ctor_get(x_1, 0);
+lean_inc(x_6);
+x_7 = lean_ctor_get(x_1, 1);
+lean_inc(x_7);
+lean_dec_ref(x_1);
+x_8 = lean_apply_2(x_3, x_6, x_7);
+return x_8;
+}
+}
+}
+LEAN_EXPORT lean_object* lp_SubsetSum___private_PTime_NatBits_0__PTime_ofBits_match__1_splitter(lean_object* x_1, lean_object* x_2, lean_object* x_3, lean_object* x_4) {
+_start:
+{
+lean_object* x_5; 
+x_5 = lp_SubsetSum___private_PTime_NatBits_0__PTime_ofBits_match__1_splitter___redArg(x_2, x_3, x_4);
 return x_5;
 }
 }

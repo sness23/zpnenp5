@@ -158,4 +158,23 @@ theorem polyTimeFun₂_append [PolyCodable α] :
       (PolyTimeFun₁.comp polyTimeFun₁_reverse polyTimeFun₁_fst) polyTimeFun₁_snd
   exact h.congr fun p => by simp [List.reverseAux_eq, List.reverse_reverse]
 
+/-- The reverse-append loop never grows its input (each step is a pure
+rotation; the base cases project). -/
+theorem revAppendT_size : ∀ x : PTree, (revAppendT x).numNodes ≤ x.numNodes
+  | .nil => by
+    rw [revAppendT]
+  | .node _ .nil acc => by
+    rw [revAppendT]
+    simp only [Tree.numNodes]
+    omega
+  | .node _ (.node _ hd tl) acc => by
+    rw [revAppendT]
+    have := revAppendT_size (.node () tl (.node () hd acc))
+    simp only [Tree.numNodes] at this ⊢
+    omega
+termination_by x => (treeLeft x).numNodes
+decreasing_by
+  simp only [treeLeft, Tree.numNodes]
+  omega
+
 end PTime

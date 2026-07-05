@@ -5,3 +5,4 @@ import PTime.Fix
 import PTime.List
 import PTime.NatBits
 import PTime.NatAdd
+import PTime.NatMul

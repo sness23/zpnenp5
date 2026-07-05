@@ -570,4 +570,199 @@ theorem polyTimeFun₂_add : PolyTimeFun₂ (fun m n : ℕ => m + n) :=
 example : addT (.node () (encodeNat 5) (encodeNat 7)) = encodeNat 12 :=
   addT_encodeNat 5 7
 
+/-! ## The Φ potential: an additive size bound for `addT`
+
+The loose per-step bound (`+6`) is fine for addition itself, but iterating
+`addT` through another loop's accumulator (multiplication!) compounds
+multiplicative bounds exponentially on junk inputs. The repair: on full-spine
+("quad") states, **`Φ(s) = |s| + |carry-slot|` never increases** — the carry
+weight absorbs the flush's `+1`. This yields `|addT p| ≤ |p| + 5`. -/
+
+theorem headOr_tailOr_succ_le {l : PTree} (h : l ≠ .nil) :
+    (headOr l).numNodes + (tailOr l).numNodes + 1 ≤ l.numNodes := by
+  match l with
+  | .nil => exact absurd rfl h
+  | .node u a b =>
+    have h1 : headOr (Tree.node u a b) = a := by simp [headOr, treeLeft]
+    have h2 : tailOr (Tree.node u a b) = b := by simp [tailOr, treeRight]
+    rw [h1, h2]
+    simp only [Tree.numNodes]
+    omega
+
+/-- Φ-monotonicity of one step on quad states (junk components included). -/
+theorem addStepState_phi (c xs ys acc : PTree)
+    (h : ¬(c = Tree.nil ∧ xs = Tree.nil ∧ ys = Tree.nil)) :
+    (addStepState (.node () c (.node () xs (.node () ys acc)))).numNodes
+      + (treeLeft (addStepState (.node () c (.node () xs (.node () ys acc))))).numNodes
+      ≤ (Tree.node () c (.node () xs (.node () ys acc))).numNodes + c.numNodes := by
+  have hss : addStepState (.node () c (.node () xs (.node () ys acc)))
+      = .node () (treeRight (addBits3 (.node () c (.node () (headOr xs) (headOr ys)))))
+          (.node () (tailOr xs)
+            (.node () (tailOr ys)
+              (.node () (treeLeft (addBits3
+                (.node () c (.node () (headOr xs) (headOr ys))))) acc))) := by
+    simp [addStepState, addTriple, treeLeft, treeRight]
+  rw [hss]
+  simp only [treeLeft, Tree.numNodes]
+  have hmk : (mkBit : PTree).numNodes = 1 := rfl
+  by_cases hc : c = Tree.nil
+  · have hc0 : c.numNodes = 0 := by rw [hc]; rfl
+    by_cases hhx : headOr xs = Tree.nil
+    · -- (bit, carry) = (headOr ys, nil)
+      have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+          = .node () (headOr ys) .nil := by
+        rw [hc, hhx]
+        unfold addBits3
+        simp [treeLeft, treeRight]
+      rw [hb]
+      simp only [treeLeft, treeRight, Tree.numNodes]
+      have hxy : xs ≠ Tree.nil ∨ ys ≠ Tree.nil := by
+        by_cases h1 : xs = Tree.nil
+        · exact Or.inr fun h2 => h ⟨hc, h1, h2⟩
+        · exact Or.inl h1
+      have hty := headOr_tailOr_le ys
+      rcases hxy with h1 | h1
+      · have h2 := tailOr_lt h1
+        have h3 := tailOr_le ys
+        omega
+      · have h2 := headOr_tailOr_succ_le h1
+        have h3 := tailOr_le xs
+        omega
+    · have hxs : xs ≠ Tree.nil := fun hxn => hhx (by rw [hxn]; simp [headOr])
+      by_cases hhy : headOr ys = Tree.nil
+      · -- (bit, carry) = (mkBit, nil)
+        have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+            = .node () mkBit .nil := by
+          rw [hc]
+          unfold addBits3
+          simp [treeLeft, treeRight, hhx, hhy]
+        rw [hb]
+        simp only [treeLeft, treeRight, Tree.numNodes]
+        have h1 := headOr_tailOr_succ_le hxs
+        have h2 := numNodes_pos hhx
+        have h3 := tailOr_le ys
+        omega
+      · -- (bit, carry) = (nil, mkBit)
+        have hys : ys ≠ Tree.nil := fun hyn => hhy (by rw [hyn]; simp [headOr])
+        have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+            = .node () .nil mkBit := by
+          rw [hc]
+          unfold addBits3
+          simp [treeLeft, treeRight, hhx, hhy]
+        rw [hb]
+        simp only [treeLeft, treeRight, Tree.numNodes]
+        have h1 := headOr_tailOr_succ_le hxs
+        have h2 := numNodes_pos hhx
+        have h3 := headOr_tailOr_succ_le hys
+        have h4 := numNodes_pos hhy
+        omega
+  · have hcp := numNodes_pos hc
+    by_cases hhx : headOr xs = Tree.nil
+    · by_cases hhy : headOr ys = Tree.nil
+      · -- (bit, carry) = (mkBit, nil)
+        have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+            = .node () mkBit .nil := by
+          unfold addBits3
+          simp [treeLeft, treeRight, hc, hhx, hhy]
+        rw [hb]
+        simp only [treeLeft, treeRight, Tree.numNodes]
+        have h1 := tailOr_le xs
+        have h2 := tailOr_le ys
+        omega
+      · -- (bit, carry) = (nil, mkBit)
+        have hys : ys ≠ Tree.nil := fun hyn => hhy (by rw [hyn]; simp [headOr])
+        have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+            = .node () .nil mkBit := by
+          unfold addBits3
+          simp [treeLeft, treeRight, hc, hhx, hhy]
+        rw [hb]
+        simp only [treeLeft, treeRight, Tree.numNodes]
+        have h1 := tailOr_le xs
+        have h2 := headOr_tailOr_succ_le hys
+        have h3 := numNodes_pos hhy
+        omega
+    · -- (bit, carry) = (headOr ys, mkBit)
+      have hxs : xs ≠ Tree.nil := fun hxn => hhx (by rw [hxn]; simp [headOr])
+      have hb : addBits3 (.node () c (.node () (headOr xs) (headOr ys)))
+          = .node () (headOr ys) mkBit := by
+        unfold addBits3
+        simp [treeLeft, treeRight, hc, hhx]
+      rw [hb]
+      simp only [treeLeft, treeRight, Tree.numNodes]
+      have h1 := headOr_tailOr_succ_le hxs
+      have h2 := numNodes_pos hhx
+      have h3 := headOr_tailOr_le ys
+      omega
+
+/-- Full-spine ("quad") states: what `addStepState` always produces and what
+the `addT` wrapper always feeds the loop. -/
+def IsQuad (s : PTree) : Prop :=
+  ∃ c xs ys acc, s = .node () c (.node () xs (.node () ys acc))
+
+theorem addStepState_isQuad (s : PTree) : IsQuad (addStepState s) :=
+  ⟨_, _, _, _, rfl⟩
+
+/-- Φ never increases along the loop (quad states). -/
+theorem addLoopAux_phi : ∀ (fuel : ℕ) (s : PTree), IsQuad s →
+    (addLoopAux fuel s).numNodes + (treeLeft (addLoopAux fuel s)).numNodes
+      ≤ s.numNodes + (treeLeft s).numNodes := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro s _
+    rw [addLoopAux]
+  | succ fuel ih =>
+    intro s hq
+    rw [addLoopAux]
+    by_cases hh : (treeLeft s = .nil ∧ treeLeft (treeRight s) = .nil
+        ∧ treeLeft (treeRight (treeRight s)) = .nil)
+    · rw [if_pos hh]
+    · rw [if_neg hh]
+      obtain ⟨c, xs, ys, acc, rfl⟩ := hq
+      have hh' : ¬(c = Tree.nil ∧ xs = Tree.nil ∧ ys = Tree.nil) := by
+        simpa [treeLeft, treeRight] using hh
+      have hstep := addStepState_phi c xs ys acc hh'
+      have hl : treeLeft (Tree.node () c (.node () xs (.node () ys acc))) = c := by
+        simp [treeLeft]
+      rw [hl]
+      exact (ih _ (addStepState_isQuad _)).trans hstep
+
+/-- Reversal grows a list tree by at most one node. -/
+theorem reverseT_size (l : PTree) : (reverseT l).numNodes ≤ l.numNodes + 1 := by
+  unfold reverseT
+  have := revAppendT_size (.node () l .nil)
+  simp only [Tree.numNodes] at this
+  omega
+
+/-- **The additive size bound for addition**: `|addT p| ≤ |p| + 5`.
+(The multiplicative bound derivable from the transcript would compound
+exponentially when `addT` is iterated through another loop's accumulator.) -/
+theorem addT_size (p : PTree) : (addT p).numNodes ≤ p.numNodes + 5 := by
+  unfold addT
+  have hq : IsQuad (.node () .nil
+      (.node () (treeLeft p) (.node () (treeRight p) .nil))) := ⟨_, _, _, _, rfl⟩
+  have hphi := addLoopAux_phi (μAdd (.node () .nil
+      (.node () (treeLeft p) (.node () (treeRight p) .nil))) + 1) _ hq
+  have hproj := proj_sum_le (addLoopT (.node () .nil
+      (.node () (treeLeft p) (.node () (treeRight p) .nil))))
+  have hrev := reverseT_size (treeRight (treeRight (treeRight
+    (addLoopT (.node () .nil (.node () (treeLeft p) (.node () (treeRight p) .nil)))))))
+  have hlr : (treeLeft p).numNodes + (treeRight p).numNodes ≤ p.numNodes := by
+    match p with
+    | .nil => simp [treeLeft, treeRight]
+    | .node _ a b =>
+      simp only [treeLeft, treeRight, Tree.numNodes]
+      omega
+  have hexp : (Tree.node () Tree.nil
+      (.node () (treeLeft p) (.node () (treeRight p) .nil)) : PTree).numNodes
+      = (treeLeft p).numNodes + (treeRight p).numNodes + 4 := by
+    simp only [Tree.numNodes]
+    omega
+  have hln : treeLeft (Tree.node () Tree.nil
+      (.node () (treeLeft p) (.node () (treeRight p) .nil)) : PTree) = Tree.nil := by
+    simp [treeLeft]
+  rw [hln] at hphi
+  simp only [addLoopT] at *
+  omega
+
 end PTime

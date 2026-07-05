@@ -1,8 +1,8 @@
 {"synthetic": false,
  "schemaVersion": "2025-09-10",
  "outputs":
- {"o": ["5611b252aaef77cb.olean"],
-  "i": "7463b9d04f6cf2e1.ilean",
+ {"o": ["482daa624dd840c2.olean"],
+  "i": "1af3556050794204.ilean",
   "c": "3252b5c305ca8a20.c"},
  "log":
  [{"message":
@@ -25,10 +25,10 @@
       ["module plugins", "00000000000006bb"]]]]],
   ["Lean 4.28.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b",
    "a96bc04a2e5e9630"],
-  ["/home/sness/github/sness23/zpnenp5/PTime/List.lean", "e9ebbbf95164a879"],
+  ["/home/sness/github/sness23/zpnenp5/PTime/List.lean", "01064b4ef62591e5"],
   ["options",
    [["-DmaxSynthPendingDepth=3", "c78e353d34de85d4"],
     ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
     ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
   ["Module.leanArgs: #[]", "00000000000006bb"]],
- "depHash": "a19428675afd10a0"}
+ "depHash": "b5ed4d17b8d4a800"}
